@@ -414,6 +414,8 @@ export interface PushActivity {
   count: number;
   paths: string[];
   error: string;
+  rev?: string;
+  message?: string;
   created_at: string;
   updated_at: string;
 }

@@ -131,11 +131,12 @@ function PushList({ items }: { items: PushActivity[] }) {
             <div className="version-main">
               <Tag tone={a.ok ? "accent" : "warn"}>{a.ok ? "done" : "failed"}</Tag>
               <span className="ellipsis" title={a.paths.join("\n")}>
-                {a.client} · {a.ok ? `${a.count} file${a.count === 1 ? "" : "s"}` : a.error || "failed"}
+                {a.message ? a.message : `${a.client} · ${a.ok ? `${a.count} file${a.count === 1 ? "" : "s"}` : a.error || "failed"}`}
               </span>
             </div>
             <div className="muted tiny" title={fmtTime(a.updated_at)}>
-              {relTime(a.updated_at)} · {a.paths.slice(0, 3).join(", ")}
+              {a.message ? `${a.client} · ${a.count} file${a.count === 1 ? "" : "s"} · ` : ""}
+              {a.rev ? <code>{shortRev(a.rev)}</code> : null}{a.rev ? " · " : ""}{relTime(a.updated_at)} · {a.paths.slice(0, 3).join(", ")}
               {a.paths.length > 3 ? ` +${Math.max(a.count, a.paths.length) - 3}` : ""}
             </div>
           </li>

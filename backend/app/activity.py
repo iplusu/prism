@@ -113,4 +113,12 @@ def listing(db: Session, pid: str, limit: int = 30) -> list[dict]:
     import_git_pushes(db, pid)
     rows = db.execute(select(ProjectActivity).where(ProjectActivity.project_id == pid).order_by(ProjectActivity.id.desc()).limit(limit)).scalars().all()
     return [{"id": r.id, "client": r.client, "ok": r.ok, "count": r.count, "paths": r.paths or [], "error": r.error,
+             "rev": r.rev or "", "message": _subject(pid, r.rev),
              "created_at": r.created_at.isoformat(), "updated_at": r.updated_at.isoformat()} for r in rows]
+
+
+def _subject(pid: str, rev: str | None) -> str:
+    """Commit subject of a git push row ('' for API pushes, which have no commit of their own)."""
+    if not rev:
+        return ""
+    return store.git(pid, "log", "-1", "--format=%s", rev, check=False).decode(errors="replace").strip()

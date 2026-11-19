@@ -44,7 +44,7 @@ const GROUPS: { label: string; icon: ReactNode; tabs: SideTab[] }[] = [
   { label: "Files", icon: <IconFile />, tabs: ["files", "outline", "search"] },
   { label: "Refs", icon: <IconBook />, tabs: ["refs"] },
   { label: "Check", icon: <IconReview />, tabs: ["check"] },
-  { label: "Project", icon: <IconInfo />, tabs: ["info", "history"] },
+  { label: "Project", icon: <IconInfo />, tabs: ["history", "info"] },
 ];
 
 export default function Sidebar(p: Props) {
