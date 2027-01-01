@@ -465,7 +465,7 @@ export default function AiPanel(p: Props) {
                 {modes.map((m) => (
                   <option key={m} value={m}>
                     {MODE_LABELS[m]}
-                    {m === "auto" ? " (recommended)" : ""}
+                    {m === (p.defaultMode ?? "auto") ? " (default)" : ""}
                   </option>
                 ))}
               </select>

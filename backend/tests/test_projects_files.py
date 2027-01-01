@@ -1,7 +1,7 @@
 import io
 import zipfile
 
-from conftest import SAMPLE, login, new_sample_project, read_text, save_text
+from conftest import SAMPLE, login, new_sample_project, read_text, save_text, set_env
 
 
 def test_import_sample_zip_and_detect_main(alice):
@@ -159,3 +159,17 @@ def test_stats_endpoint(alice):
     r = alice.get(f"/api/projects/{pid}/stats")
     assert r.status_code == 200, r.text
     assert r.json()["main_file"] == "main.tex" and "stats" in r.json()
+
+
+def test_default_executor_is_claude_until_a_policy_is_saved(alice):
+    pid = new_sample_project(alice)["id"]
+    policy = lambda: alice.get(f"/api/projects/{pid}").json()["policy"]  # noqa: E731
+    set_env(DEMO_MODE="false")
+    assert policy()["default_executor"] == "claude" and policy()["preference_order"][0] == "claude"
+    set_env(AGENT_DEFAULT_EXECUTOR="codex")
+    assert policy()["default_executor"] == "codex"
+    set_env(DEMO_MODE="true")
+    assert policy()["default_executor"] == "auto"
+    set_env(DEMO_MODE="false")
+    assert alice.put(f"/api/projects/{pid}/policy", json={"default_executor": "llm"}).status_code == 200
+    assert policy()["default_executor"] == "llm"

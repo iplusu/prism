@@ -109,7 +109,10 @@ class Settings(BaseSettings):
     agent_recent_failure_minutes: int = Field(default=30, alias="AGENT_RECENT_FAILURE_MINUTES")
     # Default ordering when several tools could do a job. This is a configurable
     # preference, not a quality ranking.
-    agent_default_order: str = Field(default="codex,claude,antigravity", alias="AGENT_DEFAULT_ORDER")
+    agent_default_order: str = Field(default="claude,codex,antigravity", alias="AGENT_DEFAULT_ORDER")
+    # Tool preselected in the AI panel for projects whose owner has not saved a policy.
+    agent_default_executor: str = Field(default="claude", pattern="^(auto|llm|codex|claude|antigravity)$",
+                                        alias="AGENT_DEFAULT_EXECUTOR")
 
     # --- import limits ---------------------------------------------------------
     max_upload_mb: int = Field(default=100, alias="PRISM_MAX_UPLOAD_MB")

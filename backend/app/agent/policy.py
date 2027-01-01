@@ -24,9 +24,15 @@ def effective_policy(project: Project) -> dict:
         allowed = list(REAL_EXECUTORS)
     if s.demo_mode and "demo" not in allowed:
         allowed = allowed + ["demo"]
+    default = p.get("default_executor")
+    if default is None:
+        # Demo mode has no real tools; a tool the project does not allow is no usable default either.
+        default = s.agent_default_executor
+        if s.demo_mode or (default in REAL_EXECUTORS and default not in allowed):
+            default = "auto"
     return {
         "allowed_executors": [e for e in allowed if e in REAL_EXECUTORS + ["demo"]],
-        "default_executor": p.get("default_executor", "auto"),
+        "default_executor": default,
         "preference_order": p.get("preference_order") or order,
         # per-kind routing, e.g. {"bibliography": ["claude", "codex"]}; empty = use preference_order
         "routing": p.get("routing") or {},
